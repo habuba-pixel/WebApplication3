@@ -1,65 +1,24 @@
 ﻿@using WebApplication3.Entities
 @model IEnumerable<Plan>
 @{
-    Layout = null;
+    ViewData["Title"] = "All Plans";
+}
+@if (TempData["ErrorMessage"] is not null || TempData["SuccessMessage"] is not null)
+{
+    
+    <div class="toasts" role="status" aria-live="polite">
+
+        // if SuccessMessage is not null
+        @if (TempData["SuccessMessage"] is not null){
+            <div class="toast-r"><i class="bi bi-check-circle-fill"></i><span>TempData["SuccessMessage"]  </span><button type="button" aria-label="Close">&times;</button></div>
+        }
+        // if ErrorMessage is not null
+        @if (TempData["ErrorMessage"] is not null){
+            <div class="toast-r error"><i class="bi bi-exclamation-circle-fill"></i><span>TempData["ErrorMessage"]</span><button type="button" aria-label="Close">&times;</button></div>
+        }
+        </div>
 }
 
-<body>
-    <div class="app">
-        <aside class="sidebar">
-            <!-- BACKEND: Links  instead of .html files -->
-            <a class="brand" asp-action="Index" asp-controller="Home">
-                <span class="brand-mark">R</span>
-                <span class="brand-text">
-                    <span class="brand-name">ROUTE</span>
-                    <span class="brand-sub">Gym Management</span>
-                </span>
-            </a>
-
-            <nav>
-                <div class="nav-group">
-                    <div class="nav-label">Overview</div>
-                    <!-- BACKEND: Home / Index -->
-                    <a class="nav-link-r" asp-controller="Home" asp-action="Index"><i class="bi bi-grid-1x2"></i> Dashboard</a>
-                </div>
-                <div class="nav-group">
-                    <div class="nav-label">People</div>
-                    <a class="nav-link-r" asp-controller="Memeber" asp-action="Index"><i class="bi bi-people"></i> Members</a>
-                    <a class="nav-link-r" asp-controller="Trainer" asp-action="Index"><i class="bi bi-person-badge"></i> Trainers</a>
-                </div>
-                <div class="nav-group">
-                    <div class="nav-label">Gym</div>
-                    <a class="nav-link-r" asp-controller="Plan" asp-action="Index"><i class="bi bi-tags"></i> Plans</a>
-                    <a class="nav-link-r" asp-controller="Membership" asp-action="Index"><i class="bi bi-card-checklist"></i> Memberships</a>
-                    <a class="nav-link-r" asp-controller="Session" asp-action="Index"><i class="bi bi-calendar-week"></i> Sessions</a>
-                </div>
-            </nav>
-
-            <div class="sidebar-foot">
-                <span class="track-chip">.NET Track</span>
-                <span>Route Academy</span>
-            </div>
-        </aside>
-        <div class="scrim" data-nav-toggle></div>
-
-        <div class="main">
-            <header class="topbar">
-                <button class="burger" type="button" data-nav-toggle aria-label="Open menu"><i class="bi bi-list"></i></button>
-                <div class="crumbs">
-                    <a href="index.html"><i class="bi bi-house-door"></i></a>
-                    <span class="sep">/</span>
-                    <!-- BACKEND: Current page name -->
-                    <span class="here">Home Page</span>
-                </div>
-                <div class="topbar-right">
-                    <!-- BACKEND: Today's date With Format dddd, d MMM yyyy -->
-                    <span class="date-chip"><i class="bi bi-calendar3"></i> @DateTime.Now.ToString("dddd , d MMM yyyy")</span>
-                </div>
-            </header>
-
-
-            <!-- ==================== PAGE CONTENT: /Plan/Index ==================== -->
-            <main class="content">
 
                 <div class="page-head">
                     <div>
@@ -107,7 +66,7 @@
                                         @if (plan.IsActive)
                                         {
 
-                                            <a class="btn-r btn-outline-r btn-sm-r" asp-controller="Plan" asp-action="Edit" ><i class="bi bi-pencil"></i> Edit</a>
+                                            <a class="btn-r btn-outline-r btn-sm-r" asp-controller="Plan" asp-action="Edit" asp-route-id="@plan.Id"><i class="bi bi-pencil"></i> Edit</a>
                                         <form asp-controller="Plan" asp-action="ToggleStatus" " method="post" style="flex:1;display:flex" data-confirm="Deactivate Basic Monthly? It won't be available for new memberships.">
                                                 <button type="submit" class="btn-r btn-soft-danger btn-sm-r" style="flex:1"><i class="bi bi-pause-circle"></i> Deactivate</button>
                                             </form>
@@ -172,8 +131,7 @@
                         </div>
                     </div>
 
-                    <!-- BACKEND: INACTIVE plan (IsActive = false) looks different: -->
-                    <!--   1) extra class "inactive" on the card   2) "Inactive" badge   3) no Edit button, only "Activate" -->
+                  
                     <div class="card-r plan-card inactive">
                         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
                             <h2 class="plan-name">Student Monthly</h2>
@@ -202,11 +160,4 @@
                     <h3>No plans found</h3>
                 </div>
                     }
-            </main>
-            <!-- ================== END PAGE CONTENT ================== -->
-        </div>
-    </div>
-
-    <script src="~/js/site.js"></script>
-</body>
-</html>
+         
