@@ -1,3 +1,8 @@
+using Microsoft.EntityFrameworkCore;
+using WebApplication3.Contexts;
+using WebApplication3.Repositries;
+using WebApplication3.Services;
+
 namespace WebApplication3
 {
     public class Program
@@ -8,6 +13,15 @@ namespace WebApplication3
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+
+            builder.Services.AddScoped<IPlanRepositrory, PlanRepository>();
+            builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
+            builder.Services.AddDbContext<GymDbcontext>(options =>
+            {
+                options.UseSqlServer(builder.Configuration.GetSection("ConnectionStrings")["DefaultConnection"]);
+            });
+            builder.Services.AddScoped<IMemberRepository, MemberRepository>();
+            builder.Services.AddScoped<IMemberService, MemberService>();
 
             var app = builder.Build();
 
