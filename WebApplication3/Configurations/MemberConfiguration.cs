@@ -6,9 +6,9 @@ using WebApplication3.Entities;
 
 namespace WebApplication3.Contexts.Configurations
 {
-    public class MemberConfiguration :GymUserConfiguration<Memeber> , IEntityTypeConfiguration<Memeber>
+    public class MemberConfiguration :GymUserConfiguration<Member> , IEntityTypeConfiguration<Member>
     {
-      public new void Configure(EntityTypeBuilder<Memeber> builder)
+      public new void Configure(EntityTypeBuilder<Member> builder)
         {
             base.Configure(builder);
 

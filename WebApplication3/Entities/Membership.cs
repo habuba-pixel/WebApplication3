@@ -10,7 +10,7 @@ namespace WebApplication3.Entities
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }
         public Plan Plan { get; set; } = default!;
-        public Memeber Member { get; set; } = default!;
+        public Member Member { get; set; } = default!;
         
     }
 }

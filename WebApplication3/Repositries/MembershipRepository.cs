@@ -15,7 +15,7 @@ namespace WebApplication3.Repositries
 
         public async Task<bool> AnyAsync(Expression<Func<Membership, bool>> condition, CancellationToken ct)
         {
-            return await _context.members.AnyAsync(condition, ct);
+            return await _context.memberships.AnyAsync(condition, ct);
         }
     }
 }

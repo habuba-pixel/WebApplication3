@@ -1,6 +1,6 @@
 ﻿namespace WebApplication3.Entities
 {
-    public class Memeber : GymUser
+    public class Member : GymUser
     {
         public string? Photo { get; set; }
         public ICollection<Membership> MemberSubscriptions { get; set; }

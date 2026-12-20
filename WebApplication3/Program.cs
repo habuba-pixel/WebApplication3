@@ -19,6 +19,8 @@ namespace WebApplication3
             {
                 options.UseSqlServer(builder.Configuration.GetSection("ConnectionStrings")["DefaultConnection"]);
             });
+
+
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.

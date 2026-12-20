@@ -22,10 +22,10 @@ namespace WebApplication3.Contexts
             modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
         }
 
-        public DbSet<Memeber> memebers { get; set; }
+        public DbSet<Member> members { get; set; }
         public DbSet<Plan> plans { get; set; } 
         public DbSet<Session> sessions { get; set; }
         public DbSet<Trainer> trainers { get; set; }
-        public DbSet<Membership> members { get; set; }
+        public DbSet<Membership> memberships { get; set; }
     }
 }
