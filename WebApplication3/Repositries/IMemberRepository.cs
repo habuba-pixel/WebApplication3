@@ -5,6 +5,6 @@ namespace WebApplication3.Repositries
     {
 
         Task<IEnumerable<Member>> GetAllMemberAsync(CancellationToken ct=default);
-        Task<Member?> GetMemberDetailsasync(int id , CancellationToken ct=default);
+        Task<Member?> GetMemberDetailsasync(int id ,DateTime date, CancellationToken ct=default);
     }
 }

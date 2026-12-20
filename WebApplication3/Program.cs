@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using WebApplication3.Contexts;
 using WebApplication3.Repositries;
+using WebApplication3.Services;
 
 namespace WebApplication3
 {
@@ -19,7 +20,8 @@ namespace WebApplication3
             {
                 options.UseSqlServer(builder.Configuration.GetSection("ConnectionStrings")["DefaultConnection"]);
             });
-
+            builder.Services.AddScoped<IMemberRepository, MemberRepository>();
+            builder.Services.AddScoped<IMemberService, MemberService>();
 
             var app = builder.Build();
 

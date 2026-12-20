@@ -16,14 +16,16 @@ namespace WebApplication3.Repositries
         public async Task<IEnumerable<Member>> GetAllMemberAsync(CancellationToken ct=default)
         => await _dbContext.members.AsNoTracking().ToListAsync(ct);
 
-        public async Task<Member?> GetMemberDetailsasync([FromRoute]int id, CancellationToken ct = default)
+        public async Task<Member?> GetMemberDetailsasync([FromRoute]int id,DateTime now, CancellationToken ct = default)
         {
-            var result= await _dbContext.members.Include(m => m.MemberSubscriptions).FirstOrDefaultAsync(m => m.Id==id, ct);
-            if (result == null)
-            {
-                return null;
-            }
-            return result;
+           return await  _dbContext.members.AsNoTracking()
+                .Include(m => m.MemberSubscriptions
+                .Where(ms => ms.EndDate>now)
+                .OrderBy(ms => ms.StartDate)
+                .Take(1))
+                .ThenInclude(ms => ms.Plan)
+                .FirstOrDefaultAsync(m => m.Id == id , ct);
+         
         }
     }
 }
