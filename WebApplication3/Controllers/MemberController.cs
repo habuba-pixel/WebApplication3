@@ -123,8 +123,9 @@ namespace WebApplication3.Controllers
             if (result)
             {
                 return RedirectToAction(nameof(Index));
-            } 
+            }
 
+            TempData["SuccessMessage"] = "Member Updated Successfully";
             return View(model);
 
         }
