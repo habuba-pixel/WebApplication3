@@ -3,8 +3,9 @@ using WebApplication3.Entities;
 
 namespace WebApplication3.ViewModels.PlanViewModels
 {
-    public class PlanViewModel : BaseEntity
+    public class PlanViewModel 
     {
+        public int Id { get; set; }
         public string Name { get; set; } = default!;
         [Required(ErrorMessage = "Price is requird")]
         [Range(0.1, 100000, ErrorMessage = "Price must be Greater than zero")]

@@ -1,7 +1,10 @@
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WebApplication3.Contexts;
 using WebApplication3.Repositries;
 using WebApplication3.Services;
+using WebApplication3.Services.Classes;
+using WebApplication3.Services.Interfaces;
 
 namespace WebApplication3
 {
@@ -12,7 +15,10 @@ namespace WebApplication3
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
-            builder.Services.AddControllersWithViews();
+            builder.Services.AddControllersWithViews(o =>
+            {
+                o.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+            });
 
             builder.Services.AddScoped<IPlanRepositrory, PlanRepository>();
             builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
@@ -22,6 +28,8 @@ namespace WebApplication3
             });
             builder.Services.AddScoped<IMemberRepository, MemberRepository>();
             builder.Services.AddScoped<IMemberService, MemberService>();
+            builder.Services.AddScoped<IPlanService, PlanService>();
+
 
             var app = builder.Build();
 

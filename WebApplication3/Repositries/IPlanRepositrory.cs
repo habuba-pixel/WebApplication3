@@ -9,5 +9,6 @@ namespace WebApplication3.Repositries
 
         Task<Plan?> GetPlanByIdAsync(int id, CancellationToken ct= default);
         Task<bool> UpdatePlanByIdAsync(UpdatePlanViewModel plan, CancellationToken ct = default);
+        Task<bool> SaveChangesAsync(CancellationToken ct = default);
     }
 }

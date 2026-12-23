@@ -4,32 +4,22 @@ using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using WebApplication3.Contexts;
 using WebApplication3.Entities;
 using WebApplication3.Repositries;
+using WebApplication3.Services.Interfaces;
 using WebApplication3.ViewModels.PlanViewModels;
 
 namespace WebApplication3.Controllers
 {
     public class PlanController : Controller
     {
-        private readonly IPlanRepositrory _planRepositrory;
-        private readonly IMembershipRepository _membershipRepository;
-        public PlanController(IPlanRepositrory planRepositrory, IMembershipRepository membershipRepository)
+        private readonly IPlanService _planService;
+        public PlanController(IPlanService planService)
         {
-            _planRepositrory = planRepositrory;
-            _membershipRepository = membershipRepository;
+            _planService = planService;
         }
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(CancellationToken ct)
         {
-            var plans = await _planRepositrory.GetAllPlansAsync();
-            var planViewModel = plans.Select(p => new PlanViewModel()
-            {
-                Id = p.Id,
-                Name = p.Name,
-                Price = p.Price,
-                DurationDays = p.DurationDays,
-                Description = p.Description,
-                IsActive = p.IsActive
-            });
-            
+           
+            var planViewModel=await _planService.GetAllPlansAsync(ct);
             return View(planViewModel);
         }
 
@@ -43,37 +33,14 @@ namespace WebApplication3.Controllers
                 TempData["ErrorMessage"] = "Plan can not be Edited";
                 return RedirectToAction(nameof(Index));
             }
-            var plan = await _planRepositrory.GetPlanByIdAsync(id, ct);
-            if (plan == null)
-            {
-                TempData["ErrorMessage"] = "Plan can not be Edited";
-                return RedirectToAction(nameof(Index));
-            }
-            if (!plan.IsActive)
-            {
+            var planResult=await _planService.GetPlanToUpdateAsync(id);
 
-                TempData["ErrorMessage"] = "Plan can not be Edited";
-                return RedirectToAction(nameof(Index));
+            if (planResult == null) {
+                TempData["ErrorMessage"] = "Plan Can Not Be Updated";
+                return RedirectToAction(nameof(Index)) ;
             }
 
-
-            var hasActiveMembership = await _membershipRepository.AnyAsync(m => m.PlanId==id && m.EndDate > DateTime.UtcNow, ct);
-
-
-            if (hasActiveMembership)
-
-                return RedirectToAction(nameof(Index));
-
-            var planViewModel = new UpdatePlanViewModel()
-            {
-                Name = plan.Name,
-                Description = plan.Description,
-                DurationDays=plan.DurationDays,
-                Price=plan.Price
-            };
-
-
-            return View(planViewModel);
+            return View(planResult);
         }
 
 
@@ -89,33 +56,38 @@ namespace WebApplication3.Controllers
                 return RedirectToAction(nameof(Index));
             }
 
-            var Oldplan = await _planRepositrory.GetPlanByIdAsync(id, ct);
-
-            if(Oldplan == null || !Oldplan.IsActive)
-            {
-                TempData["errorMessage"] = "Can not Edit this Plan";
-                return RedirectToAction(nameof(Index));
-            }
-
-            var hasActiveMembership = await _membershipRepository.AnyAsync(m => m.PlanId == id && m.EndDate > DateTime.UtcNow, ct);
-
-            if (hasActiveMembership)
-            {
-                TempData["errorMessage"] = "Can not Edit this Plan";
-                return RedirectToAction(nameof(Index));
-            }
-
-            bool result = await _planRepositrory.UpdatePlanByIdAsync(updatedPlan, ct);
+            bool result=await _planService.UpdatePlanAsync(id, updatedPlan, ct);
 
             if (result)
             {
                 TempData["SuccessMessage"] = "Plan Updated Succesfully";
-                updatedPlan.UpdatedAt = DateTime.Now;
                 return RedirectToAction(nameof(Index));
             }else
             {
                 ModelState.AddModelError(string.Empty , "No changes were made");
                 return View(updatedPlan);
+            }
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> ToggleStatus([FromRoute]int id, CancellationToken ct)
+        {
+            if (id <= 0)
+            {
+                return RedirectToAction(nameof(Index));
+            }
+
+           var result=await _planService.ToggleStatus(id,ct);
+
+            if (result)
+            {
+                TempData["SuccessMessage"] = "Plan Status Changed";
+                return RedirectToAction(nameof(Index));
+            }
+            else
+            {
+                TempData["ErrorMessage"] = "Plan Status does not change";
+                return RedirectToAction(nameof(Index));
             }
         }
     }
